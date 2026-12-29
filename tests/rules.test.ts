@@ -12,9 +12,10 @@ test('exclude receipt date, skip weekends and count New Year’s Day', () => {
   assert.equal(afterWorkdays('2027-01-08',2),'2027-01-12')
 })
 test('inclusive risk window, holds still age and delivered is closed', () => {
+  assert.equal(rows[9].due,'2027-01-08')
   assert.deepEqual(rows.map(r=>r.status), [
     'Late','At risk','At risk','On track','Complete','On track',
-    'At risk','At risk','Late','At risk','On track','Late'
+    'At risk','At risk','Late','Late','On track','Late'
   ])
   assert.equal(summarize(rows[0],rows[0].due).status,'At risk')
   assert.equal(summarize(rows[0],afterWorkdays(rows[0].due,1)).status,'Late')
