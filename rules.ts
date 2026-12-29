@@ -20,17 +20,21 @@ export function afterWorkdays(start: string, days: number) {
   const date = new Date(start + 'T00:00:00Z')
   while (days > 0) {
     date.setUTCDate(date.getUTCDate() + 1)
-    if (date.getUTCDay() % 6 !== 0) days--
+    const weekday = date.getUTCDay()
+    if (weekday !== 0 && weekday !== 6) days--
   }
   return date.toISOString().slice(0,10)
 }
 
 export function summarize(order: Order, today: string) {
   const due = afterWorkdays(order.receivedOn, targets[order.service])
-  const status = order.stage === 'DELIVERED' ? 'Complete'
-    : due < today ? 'Late'
-    : due <= afterWorkdays(today, 2) ? 'At risk' : 'On track'
-  const deadline = order.neededBy && order.neededBy < due ? order.neededBy : due
+  let status = 'On track'
+  if (order.stage === 'DELIVERED') status = 'Complete'
+  else if (due < today) status = 'Late'
+  else if (due <= afterWorkdays(today, 2)) status = 'At risk'
+
+  let deadline = due
+  if (order.neededBy && order.neededBy < due) deadline = order.neededBy
   return { ...order, due, status, deadline }
 }
 export type Row = ReturnType<typeof summarize>
@@ -50,7 +54,7 @@ export function nextStep(stage: Stage) {
   return steps[steps.indexOf(stage) + 1]
 }
 
-export function move(order: Order, action: unknown, reason: unknown): Pick<Order, 'stage'|'heldFrom'|'holdReason'> {
+export function move(order: Order, action: unknown, reason: unknown) {
   const {stage, heldFrom} = order
   if (stage === 'DELIVERED') throw new InvalidMove('Delivered orders are closed.')
   if (stage === 'ON_HOLD') {
