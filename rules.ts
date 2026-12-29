@@ -17,7 +17,7 @@ export type Order = {
 }
 
 export function afterWorkdays(start: string, days: number) {
-  // UTC keeps the weekday the same in every time zone.
+
   const date = new Date(start + 'T00:00:00Z')
   while (days > 0) {
     date.setUTCDate(date.getUTCDate() + 1)

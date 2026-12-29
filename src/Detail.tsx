@@ -21,7 +21,6 @@ export default function Detail({order,close,update}:Props) {
 
   useEffect(()=>{ dialog.current?.showModal() },[])
 
-  // Reload history when the server returns a new version.
   useEffect(()=>{
     let active = true
     request<Entry[]>(path+'/history').then(entries=>{
