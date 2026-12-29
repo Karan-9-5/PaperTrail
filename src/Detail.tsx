@@ -68,7 +68,7 @@ export default function Detail({order,close,update}:Props) {
     <h3>Order history</h3>
     {!history.length && <small>No changes since import.</small>}
     {history.map(h=><div className="event" key={h.id}>
-      <b>{stages[h.previous]} → {stages[h.stage]}</b>
+      <b>{stages[h.previous]} to {stages[h.stage]}</b>
       {h.reason && <div>{h.reason}</div>}
       <small>{h.actor} · {date(h.workDate)} · {h.changedAt.slice(11,19)} UTC</small>
     </div>)}

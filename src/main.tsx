@@ -84,7 +84,7 @@ if (tracking) document.title='Track your order · PaperTrail'
 createRoot(document.getElementById('root')!).render(<>
   <header><div className="line">
     <strong>PaperTrail</strong>
-    {!tracking && <a href="/track" target="_blank" rel="noopener">Customer view ↗</a>}
+    {!tracking && <a href="/track" target="_blank" rel="noopener">Customer view</a>}
   </div></header>
   {tracking ? <Track/> : <Orders/>}
 </>)
